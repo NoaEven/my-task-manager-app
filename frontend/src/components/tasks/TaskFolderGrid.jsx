@@ -50,7 +50,7 @@ const TaskFolderGrid = () => {
 
     return (
         <div>
-            <h2 style={{ fontSize: '2rem', fontWeight: 900, marginBottom: 20 }}>Folders</h2>
+            <h2 style={{ fontSize: '2rem', fontWeight: 900, margin: '0 0 20px' }}>Folders</h2>
             {loading ? (
                 <div style={{ textAlign: 'center', padding: 48, color: '#666' }}>Loading...</div>
             ) : (
