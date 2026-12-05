@@ -8,11 +8,23 @@
       html, body {
         margin: 0;
         padding: 0;
+        background: #f8f8f8;
+        color-scheme: light;
+      }
+      /* Shown until the app's code has loaded and React replaces #root's content;
+         without it a dark-mode browser shows a blank dark page for a few seconds. */
+      .boot-loader {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font: 700 1.2rem "Inter", "Helvetica Neue", sans-serif;
+        color: #000;
       }
     </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="boot-loader" role="status">Loading...</div></div>
     <script type="module" src="/src/index.jsx"></script>
   </body>
 </html>
