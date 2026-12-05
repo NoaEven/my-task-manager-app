@@ -95,12 +95,14 @@ const TaskHeader = ({ showSidebar, setShowSidebar, setShowMobileMenu, setShowMob
                     <Filter size={18} />
                 </button>
 
-                {/* Desktop nav buttons (scrollable, centered) */}
+                {/* Desktop nav buttons. The outer box scrolls; the inner row centres itself with
+                    margin:auto. (justify-content:center on a scrolling box pushes the first
+                    buttons off the left edge where they can never be scrolled back to.) */}
                 <div className="desktop-header-buttons" style={{
-                    display: 'flex', gap: '8px', flexWrap: 'nowrap', alignItems: 'center',
-                    flex: 1, minWidth: 0, overflowX: 'auto', overflowY: 'visible',
-                    paddingBottom: '2px', justifyContent: 'center',
+                    display: 'flex', flex: 1, minWidth: 0, overflowX: 'auto', overflowY: 'visible',
+                    paddingBottom: '2px',
                 }}>
+                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'nowrap', alignItems: 'center', margin: '0 auto' }}>
                     {NAV_ITEMS.map(({ key, label, icon: Icon, btnClass, hideForShared }) => {
                         if (isSharedUser && hideForShared) return null;
                         if (!isAdmin && !isSharedUser && !isLimitedUser && key !== 'renovation') return null;
@@ -116,6 +118,7 @@ const TaskHeader = ({ showSidebar, setShowSidebar, setShowMobileMenu, setShowMob
                         style={NAV_BTN}>
                         <BarChart3 size={16} style={ICN} />Stats
                     </button>
+                  </div>
                 </div>
 
                 {/* Nav customizer */}

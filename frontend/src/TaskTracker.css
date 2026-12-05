@@ -325,7 +325,9 @@
         @media (min-width: 992px) {
           .desktop-header-buttons {
             flex-wrap: nowrap;
-            justify-content: flex-end;
+            /* flex-start, never center/flex-end: on a scrolling row those push the first
+               buttons off the left edge, out of reach (the inner row centres itself). */
+            justify-content: flex-start;
             overflow-x: auto;
             padding-right: 16px;
           }
