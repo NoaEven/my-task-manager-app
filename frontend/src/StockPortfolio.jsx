@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Users } from 'lucide-react';
+import { LineChart } from 'lucide-react';
+import CreateFirstTab from './components/ui/CreateFirstTab';
 import TabBar from './components/TabBar';
 import API_BASE from './config';
 import { getAuthHeaders } from './api.js';
@@ -25,7 +26,6 @@ const colors = {
 const StockPortfolio = ({ onBackToTasks }) => {
     const [tabs, setTabs] = useState([]);
     const [activeTabId, setActiveTabId] = useState(null);
-    const [newTabName, setNewTabName] = useState('');
     const [success, setSuccess] = useState(null);
     const [summaryDisplayCurrency, setSummaryDisplayCurrency] = useState('ILS');
 
@@ -146,20 +146,9 @@ const StockPortfolio = ({ onBackToTasks }) => {
             <TabBar {...tabBarProps} />
 
             {tabs.length === 0 && (
-                <div style={{ maxWidth: '500px', margin: '4rem auto', textAlign: 'center', padding: '3rem 2rem', border: `3px solid ${colors.border}`, background: colors.card }}>
-                    <Users size={48} style={{ color: colors.primary, marginBottom: '1rem' }} />
-                    <h2 style={{ margin: '0 0 0.75rem 0', fontFamily: '"Inter", sans-serif', fontSize: '1.4rem' }}>Create Your First Portfolio Tab</h2>
-                    <p style={{ color: colors.textLight, margin: '0 0 1.5rem 0', fontSize: '1rem', lineHeight: '1.5' }}>Each tab has its own separate portfolio. Create a tab to get started.</p>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
-                        <input type="text" value={newTabName} onChange={(e) => setNewTabName(e.target.value)}
-                            onKeyDown={(e) => { if (e.key === 'Enter') handleCreateFirstTab(newTabName, setNewTabName); }}
-                            placeholder="Tab name..." style={{ padding: '0.7rem 1rem', border: `3px solid ${colors.border}`, fontSize: '1rem', fontFamily: '"Inter", sans-serif', width: '200px' }} />
-                        <button onClick={() => handleCreateFirstTab(newTabName, setNewTabName)} disabled={!newTabName.trim()}
-                            style={{ padding: '0.7rem 1.5rem', background: newTabName.trim() ? colors.primary : '#ccc', color: '#fff', border: `3px solid ${colors.border}`, cursor: newTabName.trim() ? 'pointer' : 'not-allowed', fontWeight: '700', fontSize: '1rem', fontFamily: '"Inter", sans-serif' }}>
-                            Create
-                        </button>
-                    </div>
-                </div>
+                <CreateFirstTab icon={LineChart} title="Create your first portfolio tab"
+                    text="Each tab has its own separate portfolio. Create a tab to get started."
+                    onCreate={(name) => handleCreateFirstTab(name, () => {})} />
             )}
 
             {activeTabId && (
