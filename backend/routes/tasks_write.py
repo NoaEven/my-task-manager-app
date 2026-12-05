@@ -3,6 +3,7 @@ from config import (
     get_db_connection, token_required,
 )
 from mysql.connector import Error
+from helpers import format_categories
 from datetime import datetime
 import re
 
@@ -39,7 +40,7 @@ def create_task(payload):
 
             categories_list = data.get('categories', [])
             if isinstance(categories_list, list) and len(categories_list) > 0:
-                categories_str = ','.join(categories_list)
+                categories_str = format_categories(categories_list)
                 primary_category = categories_list[0]
             else:
                 categories_str = data.get('category', 'other')
@@ -123,7 +124,7 @@ def update_task(payload, task_id):
 
             categories_list = data.get('categories', [])
             if isinstance(categories_list, list) and len(categories_list) > 0:
-                categories_str = ','.join(categories_list)
+                categories_str = format_categories(categories_list)
                 primary_category = categories_list[0]
             else:
                 categories_str = data.get('category', 'other')
