@@ -164,9 +164,9 @@ const TaskDetailModal = ({ task, onClose }) => {
                     {/* Notes */}
                     {task.notes && (
                         <Section icon={FileText} label="Notes">
-                            <div style={{
+                            <div dir="auto" style={{
                                 background: '#FFD500', border: '2px solid #000', padding: 16,
-                                whiteSpace: 'pre-wrap', wordBreak: 'break-word',
+                                whiteSpace: 'pre-wrap', wordBreak: 'break-word', unicodeBidi: 'plaintext',
                             }}>
                                 {task.notes}
                             </div>
