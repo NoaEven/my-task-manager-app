@@ -14,7 +14,7 @@ const Tile = ({ icon: Icon, color, name, open, total, onOpen, onEdit, detail }) 
     <div style={{ position: 'relative', minWidth: 0 }}>
         <button type="button" onClick={onOpen} style={tileStyle(color)} aria-label={`Open ${name}, ${open} open tasks`}>
             <Icon size={22} color={color} strokeWidth={2.4} />
-            <span style={{ fontWeight: 900, fontSize: '1.05rem', textTransform: 'uppercase', letterSpacing: '0.5px', overflowWrap: 'anywhere', paddingRight: onEdit ? 28 : 0 }}>
+            <span style={{ fontWeight: 900, fontSize: '1.05rem', textTransform: 'uppercase', letterSpacing: '0.3px', overflowWrap: 'break-word', hyphens: 'auto', paddingRight: onEdit ? 28 : 0 }}>
                 {name}
             </span>
             <span style={{ fontSize: '0.9rem' }}>
@@ -54,7 +54,7 @@ const TaskFolderGrid = () => {
             {loading ? (
                 <div style={{ textAlign: 'center', padding: 48, color: '#666' }}>Loading...</div>
             ) : (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 14 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 170px), 1fr))', gap: 14 }}>
                     <Tile icon={Layers} color="#000" name="All tasks" {...counts.all} onOpen={() => setActiveFolder('all')} />
                     {folders.map(f => (
                         <Tile key={f.id} icon={Folder} color={f.color} name={f.name} {...counts.byFolder[f.id]}
