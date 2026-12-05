@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import PageHeader from '../ui/PageHeader';
 import { Bold, Italic, Strikethrough, Type, ChevronDown } from 'lucide-react';
 import storage, { STORAGE_KEYS } from '../../utils/storage';
 
@@ -40,13 +41,8 @@ const DesktopNotebook = ({ onBackToTasks }) => {
 
     return (
         <div style={{ minHeight: '100vh', background: '#fff', fontFamily: FONT }}>
-            <div style={{ height: 12, background: 'linear-gradient(90deg,#FF0000 0%,#FF0000 33.33%,#FFD500 33.33%,#FFD500 66.66%,#0000FF 66.66%,#0000FF 100%)' }} />
 
-            {/* Header */}
-            <div style={{ padding: '20px 48px 0', display: 'flex', alignItems: 'center', gap: 16 }}>
-                <button type="button" className="btn btn-white" onClick={onBackToTasks} style={{ padding: '8px 16px' }}>← Back</button>
-                <h2 style={{ fontWeight: 900, fontSize: '1.5rem', textTransform: 'uppercase', margin: 0 }}>Notebook</h2>
-            </div>
+            <PageHeader section="notebook" title="Notebook" onBack={onBackToTasks} />
 
             {/* Toolbar */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 2, padding: '12px 48px', borderBottom: '2px solid #eee', position: 'relative' }}>
