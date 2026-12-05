@@ -12,7 +12,7 @@ import { BORDER, FONT, VARIANTS } from './tokens';
  */
 const Button = ({
     variant = 'plain', size = 'md', icon: Icon, children,
-    disabled, disabledReason, style, type = 'button', ...rest
+    disabled, disabledReason, title, style, type = 'button', ...rest
 }) => {
     const isDisabled = Boolean(disabled || disabledReason);
     const colors = VARIANTS[variant] || VARIANTS.plain;
@@ -22,7 +22,7 @@ const Button = ({
         <button
             type={type}
             disabled={isDisabled}
-            title={disabledReason || rest.title}
+            title={disabledReason || title}
             aria-disabled={isDisabled || undefined}
             style={{
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
