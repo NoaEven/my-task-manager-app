@@ -140,7 +140,7 @@ const StockPortfolio = ({ onBackToTasks }) => {
         <div style={{ minHeight: '100vh', background: colors.background, fontFamily: '"Inter", "Helvetica Neue", Calibri, sans-serif', fontSize: '16px', color: colors.text }}>
             <style>{`@media (max-width: 768px) { .portfolio-main { padding: 1rem !important; } .stock-group { margin-bottom: 1rem !important; } .entries-table { overflow-x: auto; } .entries-table table { font-size: 0.85rem !important; } }`}</style>
 
-            <StockPortfolioHeader onBackToTasks={onBackToTasks} onAddEntry={form.openAddForm}
+            <StockPortfolioHeader onBackToTasks={onBackToTasks} onAddEntry={form.openAddForm} hasTab={tabs.length > 0}
                 error={error} success={success} onClearError={() => setError(null)} onClearSuccess={() => setSuccess(null)} />
 
             <TabBar {...tabBarProps} />
