@@ -81,6 +81,20 @@ def init_tasks_tables(cursor, connection):
     except Exception as e:
         print(f"Note: {e}")
 
+    # Old CSV imports stored categories as a JSON list; convert them to the comma form the app uses.
+    try:
+        from helpers import format_categories
+        cursor.execute("SELECT id, categories FROM tasks WHERE categories LIKE '[%' OR categories LIKE '\"[%'")
+        rows = cursor.fetchall()
+        for row in rows:
+            task_id, value = (row['id'], row['categories']) if isinstance(row, dict) else row
+            cursor.execute("UPDATE tasks SET categories = %s WHERE id = %s", (format_categories(value), task_id))
+        if rows:
+            connection.commit()
+            print(f"Converted categories of {len(rows)} tasks from JSON to comma form")
+    except Exception as e:
+        print(f"Note: categories conversion skipped: {e}")
+
     # Folders group categories on the task home screen. A category sits in at most one folder per owner.
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS task_folders (

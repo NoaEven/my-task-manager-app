@@ -115,8 +115,11 @@ const TaskCard = React.memo(({ task }) => {
             <TaskCardMeta task={task} />
 
             {task.notes && (
-                <div style={{ marginTop: '16px', padding: '16px', background: '#FFD500', border: '2px solid #000', fontSize: '0.95rem', color: '#000' }} dir={textDir}>
-                    <strong>Notes:</strong> {task.notes}
+                <div style={{ marginTop: '16px', padding: '16px', background: '#FFD500', border: '2px solid #000', fontSize: '0.95rem', color: '#000' }}>
+                    <strong style={{ display: 'block', marginBottom: 4 }}>Notes</strong>
+                    {/* Each line picks its own direction, so Hebrew lines and "1." numbering read right
+                        even when the title or the label is in English. */}
+                    <div dir="auto" style={{ whiteSpace: 'pre-wrap', unicodeBidi: 'plaintext', overflowWrap: 'break-word' }}>{task.notes}</div>
                 </div>
             )}
 

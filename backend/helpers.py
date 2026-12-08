@@ -1,6 +1,7 @@
 """
 Shared utility helpers: task serialization, error handling, file validation, CSV sanitization.
 """
+import json
 import os
 from collections import Counter
 from datetime import timedelta
@@ -10,6 +11,33 @@ from flask import jsonify
 # ==================== DEBUG FLAG ====================
 
 DEBUG = os.getenv('DEBUG', 'false').lower() == 'true'
+
+
+# ==================== TASK CATEGORIES ====================
+# tasks.categories is stored as comma-separated ids ("work,insurance"); SQL filters use FIND_IN_SET on it.
+# Old CSV imports stored a JSON list ('["work", "insurance"]'), so reading accepts both.
+
+def parse_categories(value):
+    """Turn a stored or imported categories value (list, comma text or JSON list text) into a list of ids."""
+    if not value:
+        return []
+    parsed = value
+    for _ in range(2):  # unwrap '["a"]' and a double-encoded '"[\\"a\\"]"'
+        if isinstance(parsed, str) and parsed.strip()[:1] in ('[', '"'):
+            try:
+                parsed = json.loads(parsed)
+            except ValueError:
+                break
+        else:
+            break
+    items = parsed if isinstance(parsed, list) else str(parsed).split(',')
+    return [str(c).strip() for c in items if str(c).strip()]
+
+
+def format_categories(categories):
+    """The stored form of a list of category ids."""
+    return ','.join(parse_categories(categories) if not isinstance(categories, list) else
+                    [str(c).strip() for c in categories if str(c).strip()])
 
 
 # ==================== FILE UPLOAD HELPERS ====================
@@ -127,10 +155,6 @@ def serialize_task(task: dict) -> dict:
     tags_value = task.get('tags')
     task['tags'] = [t.strip() for t in tags_value.split(',') if t.strip()] if tags_value else []
 
-    categories_value = task.get('categories')
-    if categories_value:
-        task['categories'] = [c.strip() for c in categories_value.split(',') if c.strip()]
-    else:
-        task['categories'] = [task.get('category', 'other')]
+    task['categories'] = parse_categories(task.get('categories')) or [task.get('category', 'other')]
 
     return task
