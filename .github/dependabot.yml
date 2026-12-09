@@ -1,5 +1,10 @@
 # Weekly grouped update PRs, so pinned versions don't silently go stale.
 # Security updates still open immediately (enabled in repo settings).
+#
+# Packages that must move together (react + react-dom, vite + its plugin)
+# are grouped for ALL update types, so a major bump arrives as one PR that
+# can actually install. A lone major bump of one of them cannot resolve
+# its peer dependencies and fails CI (see #388, #396, #399, #402).
 version: 2
 updates:
   - package-ecosystem: pip
@@ -16,6 +21,12 @@ updates:
     schedule:
       interval: weekly
     groups:
+      react:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
+      vite:
+        patterns: ["vite", "@vitejs/*"]
+      sentry:
+        patterns: ["@sentry/*"]
       frontend:
         patterns: ["*"]
         update-types: [minor, patch]
