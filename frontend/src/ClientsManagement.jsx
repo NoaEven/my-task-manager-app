@@ -1,5 +1,6 @@
 import React from 'react';
-import { Users, Plus, ArrowLeft } from 'lucide-react';
+import PageHeader from './components/ui/PageHeader';
+import { Users, Plus } from 'lucide-react';
 import useClientsManagement from './hooks/useClientsManagement';
 import AddClientForm from './components/clients/AddClientForm';
 import ClientCard from './components/clients/ClientCard';
@@ -33,24 +34,7 @@ const ClientsManagement = ({ onBackToTasks }) => {
                 .btn-outline { background: #fff; color: #000; border-color: #000; }
             `}</style>
 
-            <header style={{ background: '#fff', color: '#000', padding: '2rem 3rem', borderBottom: `4px solid ${colors.border}`, boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <div>
-                        <h1 style={{ fontSize: '2.5rem', fontWeight: 900, margin: '0 0 8px 0', letterSpacing: '-1px', textTransform: 'uppercase' }}>
-                            Clients Management
-                        </h1>
-                        <p style={{ fontSize: '1.1rem', margin: 0, fontWeight: 400, color: colors.muted }}>
-                            Manage clients and track billable hours
-                        </p>
-                    </div>
-                    {onBackToTasks && (
-                        <button className="btn btn-outline" onClick={onBackToTasks}>
-                            <ArrowLeft size={18} style={{ display: 'inline', verticalAlign: 'middle', marginRight: '8px' }} />
-                            Back to Tasks
-                        </button>
-                    )}
-                </div>
-            </header>
+            <PageHeader section="clients" title="Clients" subtitle="Manage clients and track billable hours" onBack={onBackToTasks} />
 
             {error && (
                 <div style={{ background: colors.accent, color: '#fff', padding: '1rem 3rem', fontWeight: 600, borderBottom: `3px solid ${colors.border}` }}>

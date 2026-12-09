@@ -1,6 +1,7 @@
 import React, { useState, useRef, useCallback } from 'react';
 import { Plus } from 'lucide-react';
 import { useTaskContext } from '../context/TaskContext';
+import Button from '../components/ui/Button';
 import { THEME, FONT_STACK } from './theme';
 
 const IOSQuickAdd = () => {
@@ -57,19 +58,15 @@ const IOSQuickAdd = () => {
                     unicodeBidi: 'plaintext',
                 }}
             />
-            <button
+            <Button
+                variant="primary"
+                icon={Plus}
                 onClick={handleSubmit}
-                disabled={!text.trim() || saving}
-                style={{
-                    border: '2px solid #000', background: THEME.primary, color: '#fff',
-                    padding: '12px 16px', cursor: 'pointer', fontWeight: 700,
-                    opacity: (!text.trim() || saving) ? 0.4 : 1,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    minWidth: 48, minHeight: 48,
-                }}
-            >
-                <Plus size={20} />
-            </button>
+                disabled={saving}
+                disabledReason={text.trim() ? undefined : 'Type a task first'}
+                aria-label="Add task"
+                style={{ minWidth: 48, minHeight: 48, padding: '12px 14px' }}
+            />
         </div>
     );
 };
