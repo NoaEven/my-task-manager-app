@@ -44,7 +44,7 @@ const TaskCategorySection = ({ allCategories, selectedCategories, loading, onTog
                         </div>
                     )}
                     <div style={{ display: 'flex', gap: '8px' }}>
-                        <button type="button" onClick={handleCreate} disabled={loading || !name.trim()} className="btn btn-primary"
+                        <button type="button" onClick={handleCreate} disabled={loading || !name.trim()} title={!name.trim() ? 'Type a category name first' : undefined} className="btn btn-primary"
                             style={{ padding: '6px 16px', fontSize: '0.85rem', flex: 1, opacity: (loading || !name.trim()) ? 0.5 : 1, cursor: (loading || !name.trim()) ? 'not-allowed' : 'pointer' }}>
                             {loading ? 'Creating...' : 'Create'}
                         </button>

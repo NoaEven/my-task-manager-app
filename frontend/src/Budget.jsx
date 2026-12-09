@@ -296,7 +296,7 @@ const Budget = ({ onBackToTasks, renovationMode = false }) => {
     if (!tabsLoading && tabs.length === 0) {
         return (
             <div style={{ minHeight: '100vh', background: SYS.bg, fontFamily: 'inherit' }}>
-                <BudgetHeader onBackToTasks={onBackToTasks} exportBudgetCSV={exportBudgetCSV} activeTabId={null} entriesCount={0} openAdd={openAdd} onUpload={() => {}} />
+                <BudgetHeader onBackToTasks={onBackToTasks} exportBudgetCSV={exportBudgetCSV} activeTabId={null} entriesCount={0} openAdd={openAdd} onUpload={() => {}} renovationMode={renovationMode} />
                 <BudgetCreateFirstTab onCreateTab={handleCreateFirstTab} />
             </div>
         );

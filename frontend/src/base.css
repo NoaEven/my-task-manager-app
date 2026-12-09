@@ -1,0 +1,13 @@
+/* Loaded once at app start, before any page. Without this, `width: 100%` plus padding makes
+   inputs wider than their container on pages that render before TaskTracker.css is loaded
+   (sign-up, forgot / reset password). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

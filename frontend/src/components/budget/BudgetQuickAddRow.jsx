@@ -1,5 +1,6 @@
 import React, { useMemo, useRef, useState, useCallback } from 'react';
 import { Plus } from 'lucide-react';
+import Button from '../ui/Button';
 
 /**
  * Persistent inline quick-add row at the top of the entry list.
@@ -106,6 +107,11 @@ const BudgetQuickAddRow = ({ tabEntries = [], onCreate, loading = false, renovat
         if (!keepType) setType('outcome');
     };
 
+    // Why Add can't be pressed yet; undefined when the row is ready to save.
+    const missingReason = !description.trim() ? 'Type a description first'
+        : !(parseFloat(amount) > 0) ? 'Enter an amount above 0'
+        : !entryDate ? 'Pick a date first' : undefined;
+
     const submit = useCallback(
         async (saveAndContinue = false) => {
             const desc = description.trim();
@@ -210,29 +216,17 @@ const BudgetQuickAddRow = ({ tabEntries = [], onCreate, loading = false, renovat
                 style={{ ...inputStyle, flex: '1 1 110px', minWidth: 80 }}
             />
 
-            <button
+            <Button
                 type="submit"
+                size="sm"
+                variant="primary"
+                icon={Plus}
                 disabled={loading}
+                disabledReason={missingReason}
                 title="Save (Enter) — form stays open so you can add another"
-                style={{
-                    padding: '7px 14px',
-                    border: `2px solid ${SYS.border}`,
-                    background: SYS.primary,
-                    color: '#fff',
-                    fontWeight: 700,
-                    fontSize: '0.78rem',
-                    letterSpacing: '0.4px',
-                    textTransform: 'uppercase',
-                    cursor: 'pointer',
-                    fontFamily: 'inherit',
-                    opacity: loading ? 0.5 : 1,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 4,
-                }}
             >
-                <Plus size={14} /> Add
-            </button>
+                Add
+            </Button>
         </form>
     );
 };
