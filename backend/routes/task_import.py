@@ -1,6 +1,7 @@
 from flask import Blueprint, request, jsonify, current_app
 from config import get_db_connection, UPLOAD_FOLDER, token_required
 from mysql.connector import Error
+from helpers import parse_categories, format_categories
 from werkzeug.utils import secure_filename
 import os
 import pandas as pd
@@ -83,25 +84,9 @@ def import_hours_report(payload):
                             except Exception:
                                 pass
 
-                        import json as _json
                         raw_category = str(row.get('Category', '')).strip() if pd.notna(row.get('Category')) else ''
-                        categories_list = []
-                        if raw_category:
-                            parsed = raw_category
-                            # Unwrap up to two layers of JSON in case the cell contains '["System"]' or '"[\\"System\\"]"'.
-                            for _ in range(2):
-                                if isinstance(parsed, str) and parsed.startswith('['):
-                                    try:
-                                        parsed = _json.loads(parsed)
-                                    except Exception:
-                                        break
-                                else:
-                                    break
-                            if isinstance(parsed, list):
-                                categories_list = [str(c).strip() for c in parsed if str(c).strip()]
-                            else:
-                                categories_list = [c.strip() for c in str(parsed).split(',') if c.strip()]
-                        categories_json = _json.dumps(categories_list) if categories_list else _json.dumps([])
+                        categories_list = parse_categories(raw_category)
+                        categories_str = format_categories(categories_list)
                         category_legacy = categories_list[0] if categories_list else ''
 
                         duration = row.get('Hours')
@@ -123,7 +108,7 @@ def import_hours_report(payload):
                                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                                 """
                         values = (
-                            title, description, category_legacy, categories_json, client,
+                            title, description, category_legacy, categories_str, client,
                             task_date.strftime('%Y-%m-%d'), task_time_str, duration,
                             status if status in ['completed', 'uncompleted'] else 'completed',
                             '', notes,

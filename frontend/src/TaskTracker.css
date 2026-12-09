@@ -120,9 +120,17 @@
           transform: translate(0, 0);
         }
         
-        .btn:disabled { 
-          opacity: 0.4; 
-          cursor: not-allowed; 
+        /* Same look as the shared Button (components/ui/Button.jsx): readable, dashed, clearly
+           not clickable. Faded colour buttons looked broken rather than unavailable. */
+        .btn:disabled,
+        .btn:disabled:hover {
+          opacity: 1;
+          background: #fff;
+          color: #555;
+          border-style: dashed;
+          box-shadow: none;
+          transform: none;
+          cursor: not-allowed;
         }
 
         .btn.btn-narrow {
@@ -325,7 +333,9 @@
         @media (min-width: 992px) {
           .desktop-header-buttons {
             flex-wrap: nowrap;
-            justify-content: flex-end;
+            /* flex-start, never center/flex-end: on a scrolling row those push the first
+               buttons off the left edge, out of reach (the inner row centres itself). */
+            justify-content: flex-start;
             overflow-x: auto;
             padding-right: 16px;
           }

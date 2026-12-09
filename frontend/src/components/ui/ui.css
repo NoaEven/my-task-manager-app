@@ -1,0 +1,8 @@
+/* Phone widths: the section header would take a third of the screen if it stayed pinned. */
+@media (max-width: 768px) {
+    .page-header { position: static !important; }
+    .page-header-row { padding: 0.75rem 1rem !important; gap: 0.6rem !important; }
+    .page-header h1 { font-size: 1.15rem !important; }
+    .page-header-actions { width: 100%; }
+    .page-header nav .btn { padding: 6px 10px; font-size: 0.75rem; }
+}

@@ -1,19 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Filter, Menu, DollarSign, Tag, BarChart3, PiggyBank, BookOpen, Wrench, Settings } from 'lucide-react';
+import { Filter, Menu, BarChart3, Settings } from 'lucide-react';
+import SectionNav, { NAV_ITEMS } from '../ui/SectionNav';
 import { useTaskContext } from '../../context/TaskContext';
 import UserMenuButton from './UserMenuButton';
 
 const ICN = { display: 'inline', verticalAlign: 'middle', marginRight: '4px' };
 const NAV_BTN = { whiteSpace: 'nowrap', flexShrink: 0 };
 
-const NAV_ITEMS = [
-    { key: 'transactions', label: 'Transactions', icon: DollarSign, btnClass: 'btn-blue' },
-    { key: 'clients',      label: 'Clients',      icon: Tag,         btnClass: 'btn-yellow', hideForShared: true },
-    { key: 'portfolio',    label: 'Portfolio',    icon: BarChart3,   btnClass: 'btn-green' },
-    { key: 'budget',       label: 'Budget',       icon: PiggyBank,   btnClass: 'btn-red',  hideForShared: true },
-    { key: 'notebook',     label: 'Notebook',     icon: BookOpen,    btnClass: 'btn-white', hideForShared: true },
-    { key: 'renovation',   label: 'Renovation',   icon: Wrench,      btnClass: 'btn-red',  hideForShared: true },
-];
 
 const NavCustomizePanel = ({ navVisibility, setNavVisibility, onClose }) => {
     const panelRef = useRef(null);
@@ -49,8 +42,8 @@ const NavCustomizePanel = ({ navVisibility, setNavVisibility, onClose }) => {
 
 const TaskHeader = ({ showSidebar, setShowSidebar, setShowMobileMenu, setShowMobileSidebar }) => {
     const {
-        isAdmin, isSharedUser, isLimitedUser, authUser,
-        view, setView, appView, setAppView, onLogout,
+        isAdmin, authUser,
+        view, setView, setAppView, onLogout,
         navVisibility, setNavVisibility,
     } = useTaskContext();
 
@@ -95,28 +88,14 @@ const TaskHeader = ({ showSidebar, setShowSidebar, setShowMobileMenu, setShowMob
                     <Filter size={18} />
                 </button>
 
-                {/* Desktop nav buttons (scrollable, centered) */}
-                <div className="desktop-header-buttons" style={{
-                    display: 'flex', gap: '8px', flexWrap: 'nowrap', alignItems: 'center',
-                    flex: 1, minWidth: 0, overflowX: 'auto', overflowY: 'visible',
-                    paddingBottom: '2px', justifyContent: 'center',
-                }}>
-                    {NAV_ITEMS.map(({ key, label, icon: Icon, btnClass, hideForShared }) => {
-                        if (isSharedUser && hideForShared) return null;
-                        if (!isAdmin && !isSharedUser && !isLimitedUser && key !== 'renovation') return null;
-                        if (navVisibility[key] === false) return null;
-                        return (
-                            <button key={key} className={`btn ${btnClass}`} onClick={() => setAppView(key)} style={NAV_BTN}>
-                                <Icon size={16} style={ICN} />{label}
-                            </button>
-                        );
-                    })}
-                    <button className="btn btn-yellow"
+                {/* Desktop nav buttons (hidden on mobile by .desktop-header-buttons). */}
+                <SectionNav className="desktop-header-buttons">
+                    <button type="button" className="btn btn-yellow"
                         onClick={() => { setAppView('tasks'); setView(view === 'list' ? 'stats' : 'list'); }}
                         style={NAV_BTN}>
-                        <BarChart3 size={16} style={ICN} />Stats
+                        <BarChart3 size={16} style={ICN} aria-hidden="true" />Stats
                     </button>
-                </div>
+                </SectionNav>
 
                 {/* Nav customizer */}
                 <div style={{ position: 'relative', flexShrink: 0 }}>

@@ -129,6 +129,7 @@ const ShareTaskModal = () => {
                         className="btn btn-blue"
                         onClick={handleShare}
                         disabled={loading || !shareEmail.trim()}
+                        title={!shareEmail.trim() ? 'Type an email address first' : undefined}
                     >
                         <Share2 size={16} style={{display: 'inline', verticalAlign: 'middle', marginRight: '8px'}}/>
                         {loading ? 'Sharing...' : 'Share Task'}
