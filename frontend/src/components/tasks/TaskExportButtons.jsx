@@ -42,7 +42,7 @@ const TaskExportButtons = ({ onActionComplete }) => {
             }}>Export / Import</h3>
             <div style={{display: 'flex', flexDirection: 'column', gap: '12px'}}>
                 <button className="btn btn-yellow" onClick={handleAction(exportHoursReport)}
-                        disabled={tasks.length === 0} style={{width: '100%'}}>
+                        disabled={tasks.length === 0} title={tasks.length === 0 ? 'No tasks to export' : undefined} style={{width: '100%'}}>
                     <Download size={16} style={{display: 'inline', verticalAlign: 'middle', marginRight: '8px'}}/>
                     Export Tasks
                 </button>
@@ -60,7 +60,7 @@ const TaskExportButtons = ({ onActionComplete }) => {
                     style={{display: 'none'}}
                 />
                 <button className="btn btn-blue" onClick={() => setShowPanel(s => !s)}
-                        disabled={tasks.length === 0} style={{width: '100%'}}>
+                        disabled={tasks.length === 0} title={tasks.length === 0 ? 'No tasks to export' : undefined} style={{width: '100%'}}>
                     <Download size={16} style={{display: 'inline', verticalAlign: 'middle', marginRight: '8px'}}/>
                     Export CSV
                 </button>

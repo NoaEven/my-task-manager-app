@@ -73,6 +73,7 @@ const BulkTaskModal = () => {
                             type="button" className="btn btn-red"
                             onClick={handleBulkTaskSubmit}
                             disabled={loading || !bulkTasksText.trim()}
+                            title={!bulkTasksText.trim() ? 'Paste or type tasks first' : undefined}
                         >
                             <Plus size={16} style={{ display: 'inline', verticalAlign: 'middle', marginRight: '8px' }} />
                             {loading ? 'Creating...' : 'Create All Tasks'}

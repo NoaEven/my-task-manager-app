@@ -2,9 +2,12 @@ import React from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { useTaskContext } from '../../context/TaskContext';
 import ExpandableTaskBreakdown from './ExpandableTaskBreakdown';
+import StatCard from '../ui/StatCard';
 
 const TaskStatsView = () => {
     const { stats, tasks, setView } = useTaskContext();
+    const overall = stats?.overall || {};
+    const open = Number(overall.uncompleted_tasks) || 0; // MySQL SUM arrives as a string ("0")
 
     return (
         <div style={{display: 'flex', flexDirection: 'column', gap: '32px'}}>
@@ -26,69 +29,10 @@ const TaskStatsView = () => {
                         gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
                         gap: '20px'
                     }}>
-                        <div style={{border: '3px solid #000', padding: '32px', background: '#fff'}}>
-                            <div style={{
-                                fontSize: '3rem',
-                                fontWeight: 900
-                            }}>{stats?.overall?.total_tasks ?? 0}</div>
-                            <div style={{
-                                fontSize: '0.85rem',
-                                fontWeight: 700,
-                                textTransform: 'uppercase',
-                                letterSpacing: '1px',
-                                marginTop: '8px'
-                            }}>Total Tasks
-                            </div>
-                        </div>
-
-                        <div style={{border: '3px solid #000', padding: '32px', background: '#FFD500'}}>
-                            <div style={{
-                                fontSize: '3rem',
-                                fontWeight: 900
-                            }}>{stats?.overall?.completed_tasks ?? 0}</div>
-                            <div style={{
-                                fontSize: '0.85rem',
-                                fontWeight: 700,
-                                textTransform: 'uppercase',
-                                letterSpacing: '1px',
-                                marginTop: '8px'
-                            }}>Completed
-                            </div>
-                        </div>
-
-                        <div style={{
-                            border: '3px solid #000',
-                            padding: '32px',
-                            background: '#FF0000',
-                            color: '#fff'
-                        }}>
-                            <div style={{
-                                fontSize: '3rem',
-                                fontWeight: 900
-                            }}>{stats?.overall?.uncompleted_tasks ?? 0}</div>
-                            <div style={{
-                                fontSize: '0.85rem',
-                                fontWeight: 700,
-                                textTransform: 'uppercase',
-                                letterSpacing: '1px',
-                                marginTop: '8px'
-                            }}>Uncompleted
-                            </div>
-                        </div>
-
-                        <div style={{border: '3px solid #000', padding: '32px', background: '#fff'}}>
-                            <div style={{fontSize: '3rem', fontWeight: 900}}>
-                                {stats?.overall?.total_duration != null ? Number(stats.overall.total_duration).toFixed(1) : '0'}h
-                            </div>
-                            <div style={{
-                                fontSize: '0.85rem',
-                                fontWeight: 700,
-                                textTransform: 'uppercase',
-                                letterSpacing: '1px',
-                                marginTop: '8px'
-                            }}>Total Hours
-                            </div>
-                        </div>
+                        <StatCard value={overall.total_tasks ?? 0} label="Total Tasks" />
+                        <StatCard value={overall.completed_tasks ?? 0} label="Completed" tone="accent" />
+                        <StatCard value={open} label={open ? 'Still open' : 'Nothing open'} tone={open ? 'danger' : 'success'} />
+                        <StatCard value={`${overall.total_duration != null ? Number(overall.total_duration).toFixed(1) : '0'}h`} label="Total Hours" />
                     </div>
 
                     <ExpandableTaskBreakdown

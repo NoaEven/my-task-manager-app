@@ -2,6 +2,7 @@ import './sentry';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
+import './base.css';
 import App from './App';
 import './a11y.css';
 

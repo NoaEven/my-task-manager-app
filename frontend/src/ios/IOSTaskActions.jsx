@@ -4,12 +4,14 @@ import { useTaskContext } from '../context/TaskContext';
 import { THEME, FONT_STACK } from './theme';
 
 const IOSTaskActions = () => {
-    const { openNewTaskForm, setShowBulkInput, tasks, loading } = useTaskContext();
+    const { openNewTaskForm, setShowBulkInput, tasks, loading, activeFolder } = useTaskContext();
+    // On the folder screen the tiles already show the counts; the date line only added a gap.
+    const onFolderScreen = activeFolder === null;
 
     return (
-        <div style={{ padding: '16px', paddingBottom: '24px' }}>
+        <div style={{ padding: '16px', paddingBottom: onFolderScreen ? 0 : '24px' }}>
             {/* Action buttons */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginBottom: '20px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginBottom: onFolderScreen ? '16px' : '20px' }}>
                 <button
                     onClick={openNewTaskForm}
                     disabled={loading}
@@ -39,6 +41,7 @@ const IOSTaskActions = () => {
             </div>
 
             {/* Date and task count */}
+            {!onFolderScreen && (<>
             <p style={{
                 fontFamily: FONT_STACK,
                 fontSize: 'clamp(1rem, 3vw, 1.25rem)',
@@ -52,6 +55,7 @@ const IOSTaskActions = () => {
             }}>
                 {tasks.length} task{tasks.length !== 1 ? 's' : ''}
             </p>
+            </>)}
         </div>
     );
 };

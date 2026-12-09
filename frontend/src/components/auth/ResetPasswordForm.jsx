@@ -1,59 +1,51 @@
 import React from 'react';
+import { Lock, Loader } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PasswordStrengthIndicator from '../PasswordStrengthIndicator';
+import AuthField from './AuthField';
+import { colors, primaryButtonStyle, linkStyle } from './authStyles';
 
-const ResetPasswordForm = ({ formData, handleChange, handleSubmit, loading, error, allRequirementsMet, passwordStrength }) => (
-    <form onSubmit={handleSubmit}>
-        <div style={{ marginBottom: '20px' }}>
-            <label style={{
-                display: 'block', fontWeight: 700, marginBottom: '8px',
-                textTransform: 'uppercase', fontSize: '0.85rem'
-            }}>
-                New Password *
-            </label>
-            <input
-                type="password" name="password" value={formData.password}
-                onChange={handleChange} required
-                style={{ width: '100%', padding: '12px', border: '2px solid #000', fontSize: '1rem', fontFamily: 'inherit' }}
-                placeholder="••••••••"
-            />
-            <PasswordStrengthIndicator passwordStrength={passwordStrength} />
-        </div>
+// The submit button stays enabled: useResetPassword checks the rules on submit and the
+// checklist and match line below show what is missing as the user types.
+const ResetPasswordForm = ({ formData, handleChange, handleSubmit, loading, passwordStrength }) => {
+    const mismatch = formData.confirmPassword !== '' && formData.confirmPassword !== formData.password &&
+        formData.confirmPassword.length >= formData.password.length;
+    const match = formData.confirmPassword !== '' && formData.confirmPassword === formData.password;
+    return (
+        <form onSubmit={handleSubmit}>
+            <AuthField
+                id="reset-password" label="New password" icon={Lock} type="password" revealable name="password"
+                value={formData.password} onChange={handleChange} required
+                placeholder="Create a new password" autoComplete="new-password"
+            >
+                <PasswordStrengthIndicator passwordStrength={passwordStrength} />
+            </AuthField>
 
-        <div style={{ marginBottom: '24px' }}>
-            <label style={{
-                display: 'block', fontWeight: 700, marginBottom: '8px',
-                textTransform: 'uppercase', fontSize: '0.85rem'
-            }}>
-                Confirm Password *
-            </label>
-            <input
-                type="password" name="confirmPassword" value={formData.confirmPassword}
-                onChange={handleChange} required
-                style={{ width: '100%', padding: '12px', border: '2px solid #000', fontSize: '1rem', fontFamily: 'inherit' }}
-                placeholder="••••••••"
-            />
-        </div>
+            <AuthField
+                id="reset-confirm" label="Confirm password" icon={Lock} type="password" revealable name="confirmPassword"
+                value={formData.confirmPassword} onChange={handleChange} required
+                placeholder="Type the password again" autoComplete="new-password"
+                error={mismatch ? 'Passwords do not match' : undefined}
+            >
+                {match && (
+                    <div style={{ marginTop: '8px', color: colors.ok, fontSize: '0.85rem', fontWeight: 600 }}>
+                        ✓ Passwords match
+                    </div>
+                )}
+            </AuthField>
 
-        <button
-            type="submit" disabled={loading || !allRequirementsMet}
-            style={{
-                width: '100%', padding: '14px',
-                background: allRequirementsMet ? '#dc3545' : '#ccc',
-                color: 'white', border: '2px solid #000', fontSize: '1rem', fontWeight: 700,
-                textTransform: 'uppercase', cursor: allRequirementsMet ? 'pointer' : 'not-allowed',
-                boxShadow: '4px 4px 0 #000', marginBottom: '20px'
-            }}
-        >
-            {loading ? 'Resetting...' : 'Reset Password'}
-        </button>
+            <button type="submit" disabled={loading} aria-busy={loading}
+                style={{ ...primaryButtonStyle, marginTop: '8px', opacity: loading ? 0.7 : 1, cursor: loading ? 'wait' : 'pointer' }}>
+                {loading
+                    ? <><Loader size={20} style={{ animation: 'spin 1s linear infinite' }} aria-hidden="true" />Resetting…</>
+                    : 'Reset password'}
+            </button>
 
-        <div style={{ textAlign: 'center' }}>
-            <Link to="/login" style={{ color: '#0066cc', textDecoration: 'none', fontWeight: 600, fontSize: '0.9rem' }}>
-                ← Back to Login
-            </Link>
-        </div>
-    </form>
-);
+            <p style={{ textAlign: 'center', margin: '24px 0 0' }}>
+                <Link to="/login" style={linkStyle}>← Back to login</Link>
+            </p>
+        </form>
+    );
+};
 
 export default ResetPasswordForm;
