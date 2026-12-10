@@ -4,7 +4,7 @@
   "description": "Personal Assistant Task Management System",
   "private": true,
   "dependencies": {
-    "@capacitor/cli": "^8.5.3",
+    "@capacitor/cli": "^9.1.0",
     "@capacitor/core": "^8.5.3",
     "@capacitor/ios": "^8.5.3",
     "@sentry/capacitor": "4.4.0",
