@@ -7,12 +7,12 @@
     "@capacitor/cli": "^8.5.3",
     "@capacitor/core": "^8.5.3",
     "@capacitor/ios": "^8.5.3",
-    "@sentry/capacitor": "4.4.0",
+    "@sentry/capacitor": "4.6.0",
     "@sentry/react": "10.69.0",
-    "lucide-react": "^1.61.0",
+    "lucide-react": "^1.88.0",
     "react": "^18.3.1",
     "react-dom": "^18.2.0",
-    "react-router-dom": "^7.18.4"
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",
