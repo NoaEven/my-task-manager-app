@@ -97,7 +97,7 @@ Typography uses Inter/Helvetica Neue with heavy weights, uppercase labels, and t
 
 **DevOps**
 - Backend + MySQL deployed on [Railway](https://railway.app)
-- Frontend on [Vercel](https://vercel.com)
+- Frontend static build served by Caddy at www.drpitz.club
 - GitHub Actions CI (lint + build on every PR)
 - Automatic database backups on task create/update
 
@@ -282,7 +282,7 @@ duplicates and `--cleanup` removes only what the seed created. Tests live in
 | Service | Platform |
 |---------|----------|
 | Backend + MySQL | [Railway](https://railway.app) |
-| Frontend | [Vercel](https://vercel.com) |
+| Frontend | Caddy (www.drpitz.club) |
 | iOS | Capacitor → TestFlight |
 
 Hosting runs approximately $5–6/month.
