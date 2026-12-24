@@ -13,9 +13,9 @@ PyJWT==2.15.1
 Flask-Limiter==4.1.1
 cryptography==50.0.2
 pyotp==2.12.5
-qrcode==8.2
+qrcode==8.3.1
 Pillow==13.0.0
-yfinance==1.8.0
+yfinance==1.9.0
 cloudinary==1.48.0
 anthropic>=2.3.0
 # Pinned to a commit SHA: a moving 'master' zip is unauditable and can change under us.
